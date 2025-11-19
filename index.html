@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>가을 일기장</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="season-label">AUTUMN JOURNAL</p>
+        <h1>오늘의 마음을 가을 색으로 기록해요</h1>
+      </div>
+      <div class="today-chip">
+        <span id="todayLabel"></span>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="calendar-panel">
+        <div class="calendar-head">
+          <button id="prevMonth" class="ghost-btn" aria-label="이전 달">
+            ‹
+          </button>
+          <div>
+            <p class="calendar-season">가을 햇살 캘린더</p>
+            <h2 id="calendarTitle"></h2>
+          </div>
+          <button id="nextMonth" class="ghost-btn" aria-label="다음 달">
+            ›
+          </button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid">
+          <!-- days injected by JS -->
+        </div>
+        <div class="legend">
+          <span class="legend-dot has-entry"></span> 기록 있음
+        </div>
+      </section>
+
+      <section class="diary-panel">
+        <div class="diary-head">
+          <div>
+            <p class="calendar-season">선택한 날짜</p>
+            <h2 id="selectedDateLabel"></h2>
+          </div>
+        </div>
+
+        <ul id="entryList" class="entry-list">
+          <!-- diary entries -->
+        </ul>
+
+        <div class="empty-state" id="emptyState">
+          <p>아직 기록이 없어요. 가을 바람처럼 가볍게 써볼까요?</p>
+        </div>
+      </section>
+    </main>
+
+    <button class="fab" id="fabToggle" aria-label="작성 열기">
+      <span>+</span>
+    </button>
+    <div class="fab-menu" id="fabMenu" aria-hidden="true">
+      <button data-type="memo">
+        <span class="icon">✎</span>
+        <div>
+          <strong>메모하기</strong>
+          <p>순간 떠오른 생각을 빠르게 적기</p>
+        </div>
+      </button>
+      <button data-type="diary">
+        <span class="icon">📖</span>
+        <div>
+          <strong>일기쓰기</strong>
+          <p>오늘의 감정을 차분히 남기기</p>
+        </div>
+      </button>
+    </div>
+
+    <section class="modal" id="entryModal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true">
+        <header>
+          <div>
+            <p class="modal-chip" id="modalChip">일기</p>
+            <h3 id="modalTitle">새 일기 쓰기</h3>
+            <p class="modal-sub" id="modalSub">오늘 느낀 감정을 기록해보세요</p>
+          </div>
+          <button id="closeModal" class="ghost-btn">×</button>
+        </header>
+        <form id="entryForm">
+          <label>
+            날짜
+            <input type="date" id="entryDate" required />
+          </label>
+          <label>
+            제목
+            <input type="text" id="entryTitle" placeholder="오늘의 한마디" required />
+          </label>
+          <label>
+            내용
+            <textarea
+              id="entryBody"
+              rows="5"
+              placeholder="낙엽처럼 차분한 마음을 적어보세요"
+              required
+            ></textarea>
+          </label>
+          <button type="submit" class="primary-btn">기록하기</button>
+        </form>
+      </div>
+    </section>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
+
